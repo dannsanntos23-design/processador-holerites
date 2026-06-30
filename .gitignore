@@ -1,0 +1,23 @@
+# PyInstaller build outputs
+build/
+dist/
+*.spec
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Reflex temporary files and uploads
+.web/
+.states/
+web_separador/.web/
+web_separador/.states/
+web_separador/__pycache__/
+web_separador/uploaded_files/
+
+# Database and secrets
+*.db
+*.sqlite
+.env

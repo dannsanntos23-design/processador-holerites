@@ -1,0 +1,6 @@
+.web
+assets/external/
+*.py[cod]
+*.db
+.states
+__pycache__/
