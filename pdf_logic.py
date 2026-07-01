@@ -161,7 +161,12 @@ def processar_pdf(pdf_path, pasta_origem, pasta_raiz, tipo_label, tipo_saida_nom
             sufixo = " ²"
 
         cargos_anteriores.append(cargo)
-        nome_arquivo = sanitize_nome_arquivo(f"{nome}{sufixo} - {tipo_saida_nome} {mes_ano}.pdf")
+        if tipo_label == "VALE":
+            prefixo = "RECIBO_VALE"
+        else:
+            prefixo = tipo_label
+            
+        nome_arquivo = sanitize_nome_arquivo(f"{prefixo} - {nome}{sufixo} - {mes_ano}.pdf")
 
         writer = PdfWriter()
         for p in grupo["paginas"]:
