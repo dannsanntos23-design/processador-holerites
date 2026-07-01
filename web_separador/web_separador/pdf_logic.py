@@ -42,7 +42,7 @@ def extrair_texto(reader, pdf_path, pagina):
     texto = extrair_texto_ocr(pdf_path, pagina)
     return texto, "ocr"
 
-_REGEX_CODIGO_NOME = re.compile(r'(\d{4,})\s+([A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ][A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ\s]{4,})')
+_REGEX_CODIGO_NOME = re.compile(r'(\d+)\s+([A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ][A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ\s]{4,})')
 
 def extrair_codigo_nome(texto):
     for linha in (l.strip() for l in texto.split("\n") if l.strip()):
