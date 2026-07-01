@@ -6,8 +6,10 @@ import shutil
 import threading 
 import queue 
  
-# Adiciona o diretório pai ao sys.path para importar o pdf_logic 
-parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")) 
+# Adiciona o diretório local e o pai ao sys.path para importar o pdf_logic 
+current_dir = os.path.dirname(__file__)
+parent_dir = os.path.abspath(os.path.join(current_dir, "..", "..")) 
+sys.path.append(current_dir)
 sys.path.append(parent_dir) 
 import pdf_logic 
  
