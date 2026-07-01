@@ -45,7 +45,37 @@ def extrair_texto(reader, pdf_path, pagina):
 _REGEX_CODIGO_NOME = re.compile(r'(\d+)\s+([A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ][A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ\s]{4,})')
 
 def extrair_codigo_nome(texto):
-    for linha in (l.strip() for l in texto.split("\n") if l.strip()):
+    linhas = [l.strip() for l in texto.split("\n") if l.strip()]
+    
+    # 1. Padrão de linhas consecutivas (ex: Maju/Aquino Lopes layout)
+    for i, linha in enumerate(linhas):
+        if any(w in linha for w in ("Código", "CODIGO", "Codigo")):
+            m_cod = re.search(r'^(\d+)\s*(?:C[ÓO]D)', linha, re.IGNORECASE)
+            if m_cod:
+                codigo = m_cod.group(1)
+                if i + 1 < len(linhas):
+                    prox_linha = linhas[i + 1]
+                    
+                    # Caso A: A linha do nome contém "Nome do Funcionário"
+                    m_nome = re.search(r'Nome\s+do\s+Funcion[áa]rio', prox_linha, re.IGNORECASE)
+                    if m_nome:
+                        idx = m_nome.start()
+                        nome = prox_linha[:idx].strip()
+                        nome = re.sub(r'[^A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ\s]', '', nome).strip()
+                        if len(nome) >= 4:
+                            return codigo, nome
+                            
+                    # Caso B: A linha do nome é puramente o nome em maiúsculas (com pelo menos 4 caracteres)
+                    nome_limpo = re.sub(r'[^A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ\s]', '', prox_linha).strip()
+                    if len(nome_limpo) >= 4 and len(nome_limpo) == len(prox_linha.strip()):
+                        return codigo, nome_limpo
+
+    # 2. Padrão na mesma linha (Fallback)
+    for linha in linhas:
+        # Ignorar linhas de admissão/datas para evitar confundir o ano com o código do funcionário
+        if any(w in linha.upper() for w in ("ADMISSÃO", "ADMISSAO", "DATA", "CNPJ", "CPF", "NASCIMENTO")):
+            continue
+            
         m = _REGEX_CODIGO_NOME.search(linha)
         if not m:
             continue
@@ -58,6 +88,7 @@ def extrair_codigo_nome(texto):
                 nome = nome[:idx].strip()
         if len(nome) >= 4:
             return codigo, nome
+            
     return None, None
 
 def extrair_cargo(texto, nome):
