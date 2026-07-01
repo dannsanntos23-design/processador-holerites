@@ -176,7 +176,7 @@ class State(rx.State):
         else: 
             self.logs.append("\n✅ FINALIZADO. Gerando ZIP para download...") 
             yield 
-            zip_filename = f"{tipo_label}_{mes_ano_val}.zip" 
+            zip_filename = f"{responsavel}_{tipo_label}_{mes_ano_val}.zip" 
             zip_path = os.path.join(rx.get_upload_dir(), zip_filename) 
              
             shutil.make_archive(zip_path.replace('.zip', ''), 'zip', resultado_pasta[0]) 

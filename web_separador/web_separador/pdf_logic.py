@@ -171,7 +171,7 @@ def processar_pdf(pdf_path, pasta_origem, pasta_raiz, tipo_label, tipo_saida_nom
         grupos.append(grupo_atual)
 
     documentos_dir = os.path.join(os.path.expanduser('~'), 'Documents')
-    pasta_saida = os.path.join(documentos_dir, f"{tipo_label} - {mes_ano} - {empresa_nome}")
+    pasta_saida = os.path.join(documentos_dir, f"{tipo_label} - {mes_ano} - {responsavel}")
     os.makedirs(pasta_saida, exist_ok=True)
 
     nomes_para_cargos = {}
